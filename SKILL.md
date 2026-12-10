@@ -1,7 +1,7 @@
 ---
 name: daml
 description: >
-  Expert guidance for writing correct Daml smart contracts on Canton Network. Use this skill whenever the user is writing, reviewing, debugging, or asking questions about Daml code including templates, choices, signatories, observers, Daml Script tests, daml.yaml config, contract keys, interfaces, data types, authorization errors, the propose-accept pattern, multi-party workflows, Token Standard V2, DvP settlement, sharded state, interface instances, or any Canton/Daml tooling (dpm build, dpm test, dpm studio). Also trigger for questions about how to translate Ethereum/Solidity patterns to Daml, why a transaction is failing authorization, how to structure a Daml project, or what the correct SDK version and daml.yaml settings are for Canton 3.4.x / 3.5.x.
+  Expert guidance for writing and validating Daml smart contracts on Canton Network. Use whenever writing, reviewing, debugging, or asking about Daml templates, choices, signatories, observers, Daml Script tests, daml.yaml, contract keys, interfaces, data types, authorization errors, propose-accept or multi-party workflows, Token Standard V2, DvP settlement, sharded state, or Canton/Daml tooling (dpm build, dpm test, dpm studio, dpm trace, dpm sandbox, --multi-sync, Splice LocalNet, LocalNet Wallet API, Canton container memory or readiness issues, and Canton 3.4 to 3.7 SDK migration). Also use when translating Ethereum/Solidity patterns to Daml or choosing a local Canton test setup.
 ---
 
 # Daml Smart Contract Expert
@@ -12,6 +12,9 @@ Read `references/language.md` before answering any Daml language or template que
 Read `references/patterns.md` before suggesting a multi-party workflow or settlement pattern.
 Read `references/canton35.md` before answering anything about Canton 3.5, SDK version,
 contract keys, dpm, or daml.yaml configuration.
+Read `references/local-testing.md` when choosing a local Canton test setup, running
+`dpm sandbox` or Splice LocalNet, calling the LocalNet Wallet API, or diagnosing
+sandbox container memory (`HEAP_MEMORY_OVER_LIMIT`) or LocalNet traffic readiness failures.
 
 ## Core principles — apply every time
 
@@ -127,7 +130,8 @@ dpm --version                     # Verifying the Installation
 dpm install 3.4.11                # To install a specific SDK version, for example here, version 3.4.11
 dpm install 3.4.11                # To install a specific SDK version, for example here, version 3.4.11
 dpm studio                        # VS Code with script runner
-dpm sandbox                       # local Canton participant
+dpm sandbox                       # single local Canton participant (gRPC 6865 / HTTP 6864)
+dpm sandbox --multi-sync          # 3 local Canton participants (6864/7864/8864) + 2 synchronizers
 dpm damlc inspect-dar <file>.dar  # inspect compiled DAR
 dpm codegen-java <dar> -o <dir>   # Java bindings
 dpm codegen-js <dar> -o <dir>     # TypeScript bindings

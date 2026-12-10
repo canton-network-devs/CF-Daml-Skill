@@ -60,7 +60,7 @@ function verifySource() {
     throw new Error(`SKILL.md not found at ${SKILL_MD}`);
   if (!existsSync(REFS_DIR))
     throw new Error(`references/ folder not found at ${REFS_DIR}`);
-  for (const f of ["canton35.md", "language.md", "patterns.md"])
+  for (const f of ["canton35.md", "language.md", "local-testing.md", "patterns.md"])
     if (!existsSync(join(REFS_DIR, f)))
       throw new Error(`Missing references/${f}`);
 }
@@ -105,6 +105,7 @@ function printDesktopSuccess() {
   console.log(`  ${C.dim("•")} SKILL.md`);
   console.log(`  ${C.dim("•")} references/canton35.md`);
   console.log(`  ${C.dim("•")} references/language.md`);
+  console.log(`  ${C.dim("•")} references/local-testing.md`);
   console.log(`  ${C.dim("•")} references/patterns.md`);
   console.log("");
   console.log(`  ${C.green("The skill is now active in Claude Desktop.")}`);
