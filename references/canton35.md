@@ -325,3 +325,5 @@ Remove `~/.daml/bin` from PATH if it's still there.
 
 New releases roll out DevNet first, then TestNet, then MainNet; check the Splice version a
 network runs before choosing `sdk-version`.
+
+See `references/local-testing.md` for choosing a local test tier, `--multi-sync`, and LocalNet setup.
