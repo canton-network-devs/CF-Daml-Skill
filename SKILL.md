@@ -1,7 +1,7 @@
 ---
 name: daml
 description: >
-  Expert guidance for writing and validating Daml smart contracts on Canton Network. Use whenever writing, reviewing, debugging, or asking about Daml templates, choices, signatories, observers, Daml Script tests, daml.yaml, contract keys, interfaces, data types, authorization errors, propose-accept or multi-party workflows, Token Standard V2, DvP settlement, sharded state, or Canton/Daml tooling (dpm build, dpm test, dpm studio, dpm trace, dpm sandbox, --multi-sync, Splice LocalNet, LocalNet Wallet API, Canton container memory or readiness issues, and Canton 3.4 to 3.7 SDK migration). Also use when translating Ethereum/Solidity patterns to Daml or choosing a local Canton test setup.
+  Expert guidance for writing correct Daml smart contracts on Canton Network. Use this skill whenever the user is writing, reviewing, debugging, or asking questions about Daml code including templates, choices, signatories, observers, Daml Script tests, daml.yaml config, contract keys, interfaces, data types, authorization errors, the propose-accept pattern, multi-party workflows, Token Standard V2, DvP settlement, sharded state, interface instances, or any Canton/Daml tooling (dpm build, dpm test, dpm studio). Also trigger for questions about how to translate Ethereum/Solidity patterns to Daml, why a transaction is failing authorization, how to structure a Daml project, or what the correct SDK version and daml.yaml settings are for Canton 3.4.x / 3.5.x. Also trigger when choosing a local Canton test setup, running dpm sandbox (--multi-sync) or Splice LocalNet, calling the LocalNet Wallet API, or diagnosing sandbox container memory or LocalNet readiness issues.
 ---
 
 # Daml Smart Contract Expert

@@ -1,6 +1,12 @@
 # Local Canton Testing (Sandbox & Splice LocalNet)
 
-Checked against Canton `3.7.x` and Splice LocalNet `0.10.x`. Confirm ports and config keys if targeting another release.
+Last verified against Canton `3.7.4`, Splice LocalNet `0.10.3`, and `dpm 1.1.4`. Match `sdk-version` and LocalNet `IMAGE_TAG` to the target network's Splice/Canton pairing in `references/canton35.md` and https://docs.canton.network/release-notes.
+
+When targeting another release, verify release-specific values from the local toolchain and checkout before editing:
+- SDK and sandbox flags: `dpm version` and `dpm sandbox --help` (`--multi-sync` works without a feature flag on Canton `3.7+` / PV 37).
+- LocalNet services, profiles, and memory caps: `./localnet/compose.yaml` and `./localnet/resource-constraints.yaml`.
+- LocalNet ports and JWT settings: `./localnet/env/common.env` and `./localnet/env/*-auth-*.env`.
+- Traffic polling config key: `./localnet/conf/splice/app.conf`.
 
 ## 1. Choose the smallest test tier
 
@@ -15,7 +21,7 @@ Default to `dpm sandbox --multi-sync` whenever the test needs multiple participa
 
 ## 2. Multi-participant sandbox (`dpm sandbox --multi-sync`)
 
-Starts three pre-connected participants and two synchronizers in one JVM:
+Default topology verified on Canton `3.7.x` (three pre-connected participants and two synchronizers in one JVM):
 
 | Participant | gRPC | HTTP JSON API | Connected synchronizers |
 |---|---:|---:|---|
@@ -41,24 +47,25 @@ Starts three pre-connected participants and two synchronizers in one JVM:
 
 ## 3. Splice LocalNet (headless CI & Wallet API)
 
-Start only backend services (`postgres canton splice`) and only required validator profiles (`sv` + `app-user` for two validators; add `app-provider` when testing `app-user` <-> `app-provider`):
+Start only backend services (`postgres canton splice`), include `-f ./localnet/resource-constraints.yaml` so JVMs do not expand uncapped on high-RAM hosts, and enable only required validator profiles (`sv` + `app-user` for two validators; add `app-provider` when testing `app-user` <-> `app-provider`):
 
 ```bash
-IMAGE_TAG=0.10.3 PARTY_HINT=localnet-localparty-1 \
+IMAGE_TAG=<splice-version> PARTY_HINT=localnet-localparty-1 \
 SV_PROFILE=on APP_USER_PROFILE=on APP_PROVIDER_PROFILE=on \
 docker compose --project-name localnet --project-directory ./localnet \
   --env-file ./localnet/compose.env --env-file ./localnet/env/common.env \
-  -f ./localnet/compose.yaml --profile sv --profile app-user --profile app-provider \
+  -f ./localnet/compose.yaml -f ./localnet/resource-constraints.yaml \
+  --profile sv --profile app-user --profile app-provider \
   up -d --wait postgres canton splice
 ```
 
-### Wallet API quick reference
+### Wallet API quick reference (verified on Splice `0.10.x`)
 
-- Direct validator base URLs (no nginx required):
+- Direct validator base URLs (no nginx required; confirm suffixes in `./localnet/env/common.env`):
   - `app-user`: `http://127.0.0.1:2903/api/validator/v0/wallet` (`sub`: `"app-user"`)
   - `app-provider`: `http://127.0.0.1:3903/api/validator/v0/wallet` (`sub`: `"app-provider"`)
   - `sv`: `http://127.0.0.1:4903/api/validator/v0/wallet` (`sub`: `"sv"`)
-- Auth: HS256 JWT signed with secret `unsafe`, claim `"aud": "https://canton.network.global"`.
+- Auth: HS256 JWT signed with secret `unsafe`, claim `"aud": "https://canton.network.global"` (confirm in `./localnet/env/*-auth-*.env`).
 - Endpoints:
   - `GET /user-status` (`user_onboarded`, `party_id`)
   - `GET /balance` (`effective_unlocked_qty`)
@@ -68,7 +75,7 @@ docker compose --project-name localnet --project-directory ./localnet \
 
 ### Memory override (8 GB hosts or parallel CI)
 
-Apply a Compose override (`-f localnet-small-limits.yaml`) when running on 8 GB machines or alongside other containers:
+Append a Compose override (`-f localnet-small-limits.yaml`) after `resource-constraints.yaml` when running on 8 GB machines or alongside other containers:
 
 ```yaml
 services:
